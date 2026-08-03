@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SIGAT — Gestion des Abonnés Télécoms
 
-## Getting Started
+Système Intégré de Gestion des Abonnés Télécoms pour la Police Nationale (République Centrafricaine).
 
-First, run the development server:
+Application Next.js (App Router) découpée en modules pour la scalabilité.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Architecture
+
+```
+app/                  # App Router (page, layout)
+app-shell/            # Shell applicatif (session, nav, sync)
+features/             # Modules métier
+  auth/               # Connexion police / opérateur
+  dashboard/
+  recherche/
+  fiche/
+  requisitions/
+  signalements/
+  import/
+  surveillance/
+  journal/
+  rapports/
+  admin/
+  operateur/          # Espace opérateurs télécoms
+components/
+  brand/              # Emblèmes, logos, drapeau
+  ui/                 # Primitives UI partagées
+  badges/
+lib/
+  theme/              # Palette
+  constants/          # Rôles, opérateurs, domaines
+  utils/              # Auth, CSV, MRZ, validation
+  seed/               # Données de démonstration
+  assets/             # Logos (data-URI)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Démarrage local
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Ouvrir [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+### Comptes de démo
 
-To learn more about Next.js, take a look at the following resources:
+| Login | Mot de passe | Rôle |
+|-------|--------------|------|
+| `admin` | `admin123` | Administrateur police |
+| `opj` | `opj123` | Officier de Police Judiciaire |
+| `consult` | `consult123` | Consultation |
+| `orange` | `orange123` | Opérateur Orange |
+| `telecel` | `telecel123` | Opérateur Telecel |
+| `moov` | `moov123` | Opérateur Moov |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `npm run dev` — développement
+- `npm run build` — build production
+- `npm start` — serveur production
 
-## Deploy on Vercel
+## Déploiement
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Projet prévu pour Vercel (Next.js). Aucune variable d'environnement requise pour la maquette actuelle (données en mémoire / stockage navigateur).
